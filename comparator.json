@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "StnfsTowerSeparation.pairing_family_identities",
+    "StnfsTowerSeparation.deployed_curves_valid",
+    "StnfsTowerSeparation.special_pair_common_factor",
+    "StnfsTowerSeparation.tower_resultant_norm_bound",
+    "StnfsTowerSeparation.fixed_subgroup_monotone_separation",
+    "StnfsTowerSeparation.stnfs_vs_extnfs_crossover",
+    "StnfsTowerSeparation.amgm_asymptotic_constant_law",
+    "StnfsTowerSeparation.cm_splitting_obstruction",
+    "StnfsTowerSeparation.bn_mod12_trichotomy_and_2adic_gap",
+    "StnfsTowerSeparation.stnfs_security_separation_under_smoothness"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

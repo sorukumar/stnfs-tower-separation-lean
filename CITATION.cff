@@ -1,0 +1,60 @@
+cff-version: 1.2.0
+message: "If you use this formalization or paper, please cite it using the metadata below."
+title: "Parameterized Twisted-Tower STNFS Separation and Local Smoothness Obstructions for Pairing-Friendly Curves (Lean 4 Formalization)"
+type: software
+version: "v1.0.0"
+date-released: 2026-12-16
+authors:
+  - family-names: Kumar
+    given-names: Saurabh
+    orcid: "https://orcid.org/0009-0004-7944-3492"
+repository-code: "https://github.com/sorukumar/stnfs-tower-separation-lean"
+url: "https://sorukumar.com/"
+license: Apache-2.0
+abstract: >-
+  Complete, sorry-free Lean 4 (v4.35.0 + Mathlib) formalization proving ten
+  theorems (with no additional axioms) on defensive parameter-selection
+  foundations and concrete Special Tower Number Field Sieve (STNFS) security
+  separation across canonical pairing-friendly elliptic-curve families (BN,
+  BLS12, KSS18, KSS16, BLS24, BLS48), focusing on why BLS12-381 maintains a
+  strict STNFS security margin over Ethereum BN254 at fixed subgroup order
+  r ≈ 2^256 (cf. Kim-Barbulescu CRYPTO 2016, Guillevic PKC 2020, Botrel
+  ePrint 2026/2831). Theorems 1-9 are 100% unconditional: (1) universal Q[X]
+  pairing-family identities r | (p+1-t), r | Phi_k(t-1), r | Phi_k(p), and
+  4p - t^2 = D y^2 across all six families; (2) concrete BN254 and BLS12-381
+  parameter certificates including unconditional Pocklington primality of
+  bn254_p, bn254_r, and bls12381_r, Q(sqrt(-2)) inertness for BN254, and exact
+  cyclotomic orders mod 7 and 15; (3) the Kim-Barbulescu special polynomial
+  pair common-factor theorem over Z[X], (Z/pZ)[X], and arbitrary rings R
+  annihilating p (covering twisted towers); (4) exact bi-homogeneity and
+  closed-form Sylvester/root-product tower resultant norm bounds for both
+  untwisted and twisted STNFS towers; (5) fixed-subgroup-order monotone
+  separation in d = deg P_p yielding exact E^24 separation between BLS12 and
+  BN across every tower split of k = 12; (6) exact STNFS vs General
+  Conjugation exTNFS crossover E < p^(1/(2*kappa*d)) with concrete (6,2)
+  crossover bounds > 2^15.8 for BN254 and BLS12-381; (7) exact real-algebraic
+  AM-GM optimality law unifying GNFS, Conjugation exTNFS, STNFS, and SNFS
+  asymptotic constants with unique optimal gamma* and monotone convergence to
+  (32/9)^(1/3); (8) universal CM sum-of-squares splitting obstructions for
+  P_BN, 3*P_BLS12 (ell == 2 mod 3), and 980*P_KSS16 (ell == 3 mod 4); and (9)
+  exact BN mod-12 root-count trichotomy (0, 2, or in {0,4}) together with
+  irreducibility of 3*P_BLS12 == X^6 + X + 1 over F_2 and exact 2/3-adic
+  valuation separation on coprime integer pairs. Theorem 10 isolates
+  smoothness strictly via explicit inline real-analytic hypotheses, proving
+  strict fixed-r BLS12 vs BN separation even under independent optimization
+  over k = 12 tower splits and finite parameter grids, alongside the exact
+  global minimum and unique balanced optimum c_S* = 2 c_B* of the
+  Canfield-Erdos-Pomerance asymptotic log-cost model.
+keywords:
+  - Pairing-Friendly Elliptic Curves
+  - Special Tower Number Field Sieve
+  - STNFS
+  - Twisted Towers
+  - BN254
+  - BLS12-381
+  - Cryptographic Parameter Selection
+  - Discrete Logarithm Security
+  - Applied Cryptography
+  - Lean 4
+  - Formal Verification
+  - Mathlib

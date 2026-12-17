@@ -1,0 +1,437 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Parameterized Twisted-Tower STNFS Separation and Local Smoothness Obstructions for Pairing-Friendly Curves"
+  description: >-
+    Machine-checked Lean 4 (v4.35.0 + Mathlib) formalization proving ten
+    theorems (with no additional axioms) on defensive cryptographic
+    parameter-selection foundations and Special Tower Number Field Sieve
+    (STNFS) security-margin separation across canonical pairing-friendly
+    elliptic-curve families (BN, BLS12, KSS18, KSS16, BLS24, BLS48), focusing
+    on why BLS12-381 maintains a strict STNFS margin over Ethereum BN254 at
+    fixed subgroup order r ≈ 2^256. Anchored to Kim and Barbulescu (CRYPTO
+    2016 / ePrint 2015/1027), Barbulescu and Duquesne (J. Cryptology 2019 /
+    ePrint 2017/334), Guillevic (PKC 2020 / ePrint 2019/885), and Botrel
+    (ePrint 2026/2831), the formalization comprises two formalizations of
+    prior results (Theorems 2 and 3), one mixed theorem (Theorem 1), and seven
+    original theorems (Theorems 4 through 10). Theorems 1 through 9 are 100%
+    unconditional; Theorem 10 isolates analytic smoothness strictly via
+    explicit inline real-analytic hypotheses (with zero custom types in
+    Challenge.lean).
+    Mixed theorem (1 theorem):
+    (1) `pairing_family_identities`: formalizes all four universal Q[X]
+    identities r | (p + 1 - t), r | Phi_k(t - 1), r | Phi_k(p), and
+    4p - t^2 = D y^2 simultaneously across BN (k = 12, D = 3), BLS12
+    (k = 12, D = 3), KSS18 (k = 18, D = 3), KSS16 (k = 16, D = 1), BLS24
+    (k = 24, D = 3), and BLS48 (k = 48, D = 3) using Mathlib cyclotomic
+    polynomials and a uniform composition-congruence reduction.
+    Formalizations (2 theorems):
+    (2) `deployed_curves_valid`: certifies concrete Ethereum BN254 and
+    Zcash/Ethereum BLS12-381 parameters, including exact polynomial
+    evaluations, exact bit-length windows (254-bit BN254 p and r, 381-bit
+    BLS12-381 p, 255-bit BLS12-381 r), unconditional kernel-checked
+    Pocklington primality of bn254_p, bn254_r, and bls12381_r, exact
+    congruences p == 7 (mod 12) and p_BN == 7 (mod 8) yielding
+    legendreSym bn254_p (-2) = -1 and non-squareness of -2 in ZMod bn254_p
+    (Q(sqrt(-2)) inertness for Botrel ePrint 2026/2831 twisted towers), and
+    exact cyclotomic multiplicative orders mod 7 and mod 15;
+    (3) `special_pair_common_factor`: formalizes the Kim-Barbulescu special
+    polynomial pair f = P_p o S, g = S - u over Z[X] (proving g | f - p),
+    (Z/pZ)[X], and any commutative ring R annihilating p, including twisted
+    towers S_R in R[X] with exact degree formulas when leading coefficients do
+    not vanish.
+    Original theorems (7 theorems):
+    (4) `tower_resultant_norm_bound`: proves exact bi-homogeneity
+    N_{c_1 f}(c_2 phi) = c_1^{m*eta} c_2^{d_f*eta} N_f(phi) and explicit
+    closed-form Sylvester/root-product upper bounds on |N_f(phi) * N_g(phi)|
+    over a monic degree-eta base polynomial h for both untwisted
+    (f, g in Z[x]) and twisted (f, g in (Z[t])[x]) STNFS towers;
+    (5) `fixed_subgroup_monotone_separation`: proves strict monotonicity in
+    d = deg P_p of the STNFS norm-product envelope U^eta * E^{k(d+1)} at fixed
+    seed U >= 1 and E > 1, yielding exact ratio E^24 separating BLS12 (d = 6)
+    from BN (d = 4) across every tower split (eta, kappa) of k = 12;
+    (6) `stnfs_vs_extnfs_crossover`: proves exact equivalence
+    p^{eta/d} E^{k(d+1)} < p^{eta/2} E^{3k} <-> E < p^{1/(2*kappa*d)} for
+    d >= 3, and certifies concrete (6, 2) crossover floors p_BN^{1/16} >
+    2^{15.8} and p_BLS12^{1/24} > 2^{15.8};
+    (7) `amgm_asymptotic_constant_law`: proves the exact real-algebraic
+    optimality bound 2 c_B >= ((64/9)(m/(m+1))(1 + 1/d))^{1/3} from
+    3 c_B^2 = 1/gamma + (2m/(m+1))(1 + 1/d) gamma c_B with unique optimal
+    gamma*, instantiating GNFS (64/9)^{1/3}, Conjugation exTNFS (48/9)^{1/3},
+    BN (40/9)^{1/3}, BLS12 (112/27)^{1/3}, strict monotone decrease in d, and
+    convergence to SNFS (32/9)^{1/3} as d -> infinity;
+    (8) `cm_splitting_obstruction`: proves exact sum-of-squares identities in
+    Z[X] for P_BN, 4*(3*P_BLS12), and 980*P_KSS16, establishing zero affine
+    and projective roots in F_ell for P_BN and 3*P_BLS12 at every prime
+    ell >= 5 with ell == 2 (mod 3), and for 980*P_KSS16 at every prime
+    ell >= 11 with ell == 3 (mod 4) via an explicit Z[X] Bezout certificate of
+    constant 4018 = 2 * 7^2 * 41;
+    (9) `bn_mod12_trichotomy_and_2adic_gap`: proves (a) the exact BN mod-12
+    root-count trichotomy over F_ell for every prime ell >= 5 (0 when
+    ell == 5, 11 mod 12; exact 2 when ell == 7 mod 12; in {0, 4} when
+    ell == 1 mod 12) and (b) irreducibility of 3*P_BLS12 == X^6 + X + 1 over
+    F_2 alongside exact 2-adic and 3-adic valuations on coprime pairs
+    (a, b) in Z^2 (v_2(F_BN) = 2 * 1_{2|b}, v_3(F_BN) = 2 * 1_{3|b} vs
+    v_2(F_{3*BLS12}) = 0 identically);
+    (10) `stnfs_security_separation_under_smoothness`: under explicit inline
+    smoothness hypotheses, proves (a) strict fixed-r BLS12 vs BN separation
+    under any cost model strictly increasing in log N even when optimizing
+    independently over nonempty finite sets of k = 12 tower splits and
+    parameter pairs (E, log B), and (b) exact global minimum
+    c_STNFS(d, m) and unique balanced optimum c_S* = 2 c_B* of the
+    Canfield-Erdos-Pomerance asymptotic relation-collection model.
+  authors:
+    - "Saurabh Kumar"
+  responsible_maintainers:
+    - "Saurabh Kumar"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Parameterized Twisted-Tower STNFS Separation and Local Smoothness Obstructions for Pairing-Friendly Curves (original proofs and Lean 4 formalization)"
+    authors:
+      - "Saurabh Kumar"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Author ORCID: 0009-0004-7944-3492 (GitHub: sorukumar). First presentation
+      and machine-checked proof of the original results in this formalization:
+      (i) uniform composition-congruence reduction for all six pairing families
+      in Theorem 1; (ii) exact bi-homogeneity and explicit closed-form
+      Sylvester/root-product tower resultant norm bounds for both untwisted and
+      twisted STNFS towers in Theorem 4; (iii) fixed-subgroup-order monotone
+      separation in d = deg P_p with exact E^24 separation for k = 12 across
+      all tower splits in Theorem 5; (iv) exact STNFS vs General Conjugation
+      exTNFS crossover equivalence E < p^{1/(2*kappa*d)} and concrete (6, 2)
+      crossover bounds for BN254 and BLS12-381 in Theorem 6; (v) exact
+      real-algebraic completion-of-squares optimality law and unique gamma*
+      unifying GNFS, Conjugation exTNFS, STNFS, and SNFS constants in Theorem
+      7; (vi) universal CM sum-of-squares splitting obstructions for P_BN,
+      3*P_BLS12, and 980*P_KSS16 (via an explicit 4018 Bezout certificate) in
+      Theorem 8; (vii) exact BN mod-12 root-count trichotomy over F_ell
+      together with F_2 irreducibility of X^6 + X + 1 and exact 2/3-adic
+      valuation separation on coprime integer pairs in Theorem 9; and (viii)
+      independent-grid fixed-r separation under monotone smoothness cost plus
+      unique balanced optimum c_S* = 2 c_B* of the CEP asymptotic model in
+      Theorem 10.
+    author_endorsement: "participated"
+  - title: "Extended Tower Number Field Sieve: A New Complexity for the Medium Prime Case"
+    authors:
+      - "Taechan Kim"
+      - "Razvan Barbulescu"
+    id: "doi:10.1007/978-3-662-53018-4_20"
+    type: "paper"
+    location: "Advances in Cryptology – CRYPTO 2016, LNCS 9814, pp. 543–571 (IACR ePrint 2015/1027)"
+    relationship: "other"
+    note: >-
+      Introduced exTNFS and STNFS for medium-prime pairing-friendly extension
+      fields. Theorem 3 formalizes the special polynomial pair common-factor
+      construction over Z[X], (Z/pZ)[X], and general rings R annihilating p;
+      Theorems 4, 6, 7, and 10b formalize and analyze the resulting tower
+      resultant norm bounds, crossover against Conjugation exTNFS, and
+      asymptotic L_Q(1/3, c(d, m)) optimization.
+    author_endorsement: "not-contacted"
+  - title: "Twisted Towers (STNFS Security Analysis for Pairing-Friendly Curves)"
+    authors:
+      - "Gautam Botrel"
+    id: "https://eprint.iacr.org/2026/2831"
+    type: "paper"
+    location: "IACR Cryptology ePrint Archive 2026/2831 (2026)"
+    relationship: "other"
+    note: >-
+      Refines concrete STNFS cost estimates for BN254 and BLS12-381 using
+      non-coprime (6, 2) twisted towers and local smoothness analysis. Theorem
+      2 certifies the BN254 and BLS12-381 arithmetic prerequisites
+      (p_BN == 7 mod 8 giving (-2 / p_BN) = -1 for Q(sqrt(-2)) inertness,
+      ord_7(p_BN) = 6, ord_15(p_BLS12) = 4); Theorems 3 and 4 generalize the
+      special-pair divisibility and resultant norm bounds directly to twisted
+      tower polynomials over R = Z[t]/(h(t)); Theorems 5, 8, 9, and 10
+      establish the algebraic E^24 fixed-r separation and local CM/2-adic
+      smoothness structure contrasting BN254 and BLS12-381.
+    author_endorsement: "not-contacted"
+  - title: "A Short-List of Pairing-Friendly Curves Resistant to Special TNFS at the 128-Bit Security Level"
+    authors:
+      - "Aurore Guillevic"
+    id: "doi:10.1007/978-3-030-45388-6_19"
+    type: "paper"
+    location: "Public-Key Cryptography – PKC 2020, LNCS 12111, pp. 535–564 (IACR ePrint 2019/885)"
+    relationship: "other"
+    note: >-
+      Systematizes pairing-friendly curve parameter selection (BN, BLS12,
+      BLS24, KSS16, KSS18, BLS48) under STNFS at the 128-bit security level.
+      Theorem 1 formalizes the six canonical parameterized curve families;
+      Theorems 5, 6, and 10 formalize the algebraic fixed-subgroup separation
+      and STNFS dominance underlying the transition from BN254 to BLS12-381.
+    author_endorsement: "not-contacted"
+  - title: "Updating Key Size Estimations for Pairings"
+    authors:
+      - "Razvan Barbulescu"
+      - "Sylvain Duquesne"
+    id: "doi:10.1007/s00145-018-9280-5"
+    type: "paper"
+    location: "Journal of Cryptology 32(4), pp. 1298–1336 (2019; IACR ePrint 2017/334)"
+    relationship: "background"
+    note: >-
+      Background reference for concrete STNFS key-size estimation on BN,
+      BLS12, BLS24, KSS16, and KSS18 pairing-friendly curves.
+    author_endorsement: "not-contacted"
+  - title: "Pairing-Friendly Elliptic Curves of Prime Order"
+    authors:
+      - "Paulo S. L. M. Barreto"
+      - "Michael Naehrig"
+    id: "doi:10.1007/11693383_22"
+    type: "paper"
+    location: "Selected Areas in Cryptography – SAC 2005, LNCS 3897, pp. 319–331 (2006)"
+    relationship: "background"
+    note: >-
+      Background reference introducing the BN curve family formalized in
+      Theorems 1, 2, 5, 6, 8, 9, and 10.
+    author_endorsement: "not-contacted"
+  - title: "Constructing Elliptic Curves with Prescribed Embedding Degrees"
+    authors:
+      - "Paulo S. L. M. Barreto"
+      - "Ben Lynn"
+      - "Michael Scott"
+    id: "doi:10.1007/3-540-36413-7_19"
+    type: "paper"
+    location: "SCN 2002, LNCS 2576, pp. 257–267 (2003)"
+    relationship: "background"
+    note: >-
+      Background reference introducing the BLS12, BLS24, and BLS48 families
+      formalized in Theorems 1, 2, 5, 6, 8, 9, and 10.
+    author_endorsement: "not-contacted"
+  - title: "Constructing Brezing–Weng Pairing-Friendly Elliptic Curves Using Elements in the Cyclotomic Field"
+    authors:
+      - "Ezekiel J. Kachisa"
+      - "Edward F. Schaefer"
+      - "Michael Scott"
+    id: "doi:10.1007/978-3-540-85538-5_9"
+    type: "paper"
+    location: "Pairing-Based Cryptography – Pairing 2008, LNCS 5209, pp. 126–135 (2008)"
+    relationship: "background"
+    note: >-
+      Background reference introducing the KSS16 and KSS18 families formalized
+      in Theorems 1 and 8.
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+classification:
+  arxiv:
+    - "cs.CR"
+    - "cs.LO"
+    - "math.NT"
+  msc2020:
+    - "94A60"
+    - "68V20"
+    - "11Y16"
+    - "11T71"
+    - "14G50"
+
+status:
+  scope: >-
+    Complete, sorry-free formalization of all ten compared theorems in Lean
+    4.35.0 + Mathlib: two formalizations (Theorems 2 and 3), one mixed theorem
+    (Theorem 1), and seven original theorems (Theorems 4 through 10). Theorems
+    1 through 9 are 100% unconditional, including kernel-checked Pocklington
+    primality proofs of bn254_p, bn254_r, and bls12381_r. Theorem 10 isolates
+    analytic smoothness strictly through explicit inline real-analytic
+    hypotheses.
+    Not formalized: primality of the 381-bit prime bls12381_p (certified
+    separately in sorukumar/bls12381-subgroup-pairing-lean), elliptic-curve
+    point-counting identities #E(F_p) = p + 1 - t (we formalize the polynomial
+    identities in Q[X]), the analytic Canfield-Erdos-Pomerance / Dickman-rho
+    smoothness density theorem itself (abstracted as explicit inline
+    hypotheses in Theorem 10), and end-to-end STNFS sieving, linear-algebra,
+    or individual-logarithm algorithms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "StnfsTowerSeparation.pairing_family_identities"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "StnfsTowerSeparation.deployed_curves_valid"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "StnfsTowerSeparation.special_pair_common_factor"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "StnfsTowerSeparation.tower_resultant_norm_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "StnfsTowerSeparation.fixed_subgroup_monotone_separation"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "StnfsTowerSeparation.stnfs_vs_extnfs_crossover"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "StnfsTowerSeparation.amgm_asymptotic_constant_law"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "StnfsTowerSeparation.cm_splitting_obstruction"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "StnfsTowerSeparation.bn_mod12_trichotomy_and_2adic_gap"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "StnfsTowerSeparation.stnfs_security_separation_under_smoothness"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Author-led problem formulation, pairing-curve and STNFS literature
+        review (Kim-Barbulescu 2016, Guillevic 2020, Botrel ePrint 2026/2831),
+        theorem scoping, symbolic probe verification, verification-pipeline
+        design, and final technical and editorial review of all declarations
+        and documentation.
+    - method: "agent"
+      models:
+        - "gemini-4-neon-xhigh"
+        - "claude-opus"
+      framework: "Antigravity CLI / Claude Code CLI"
+      tool_setup: >-
+        Author-directed Lean 4.35.0 + Mathlib proof drafting, tactic and
+        Pocklington certificate engineering, independent audit, and mechanical
+        verification via `lake build --wfail`, `#print axioms`, and paranoid
+        multi-kernel Comparator.
+      cost:
+        wall_time: "~45 minutes across formalization, certificate engineering, audit, and verification"
+        hardware: "12-core x86_64 Ubuntu server (128 GiB RAM, CPU-only)"
+      prompting_notes: >-
+        Developed under author direction from explicit theorem specifications
+        and verified symbolic algebra probes, using Mathlib's Sylvester
+        resultants over C, quadratic reciprocity, and linear-depth
+        elaboration-time Pocklington primality proof terms.
+  notes: >-
+    All ten compared declarations compile without placeholders or unverified
+    reductions under Lean 4.35.0 (`lake build --wfail` with 0 errors and 0
+    warnings), depend strictly on `[propext, Classical.choice, Quot.sound]`,
+    and passed local multi-kernel verification with `lake comparator --config
+    comparator.json --paranoid --inadvisably-no-sandbox` (`Your solution is
+    okay!`; separate from any Palomar Registry verification).
+
+fidelity:
+  divergences: >-
+    (1) Theorem 1 (`pairing_family_identities`) proves the four algebraic
+    polynomial identities in Q[X] across BN, BLS12, KSS18, KSS16, BLS24, and
+    BLS48; elliptic-curve point-counting (#E(F_p) = p + 1 - t) and CM
+    construction of concrete curves are outside scope.
+    (2) Theorem 2 (`deployed_curves_valid`) proves Nat.Prime bn254_p,
+    Nat.Prime bn254_r, and Nat.Prime bls12381_r unconditionally inside Lean
+    via Pocklington certificates; primality of the 381-bit prime bls12381_p is
+    not re-proved here (it is certified separately in
+    sorukumar/bls12381-subgroup-pairing-lean).
+    (3) Theorem 4 (`tower_resultant_norm_bound`) bounds the nested Sylvester
+    tower norm via Cauchy's root bound and Leibniz determinant expansion,
+    producing an explicit closed-form constant ((d_f+m)!(d_g+m)! B_h^...)^eta
+    with exact bi-homogeneous exponents (M_f M_g)^{m*eta} E^{eta(d_f + d_g)};
+    tighter Hadamard/L2 constants are not needed for the bi-homogeneous
+    scaling and separation theorems.
+    (4) Theorem 5 (`fixed_subgroup_monotone_separation`) and Theorem 6
+    (`stnfs_vs_extnfs_crossover`) analyze the leading STNFS and General
+    Conjugation exTNFS norm-product envelopes U^eta E^{k(d+1)},
+    p^{eta/d} E^{k(d+1)}, and p^{eta/2} E^{3k}, abstracting O(1) resultant
+    constants isolated in Theorem 4.
+    (5) Theorem 10 (`stnfs_security_separation_under_smoothness`) isolates the
+    analytic Dickman-rho / Canfield-Erdos-Pomerance smoothness density
+    estimates strictly as explicit inline hypotheses (strict monotonicity in
+    log N for fixed-r separation, and the CEP relation-collection inequality
+    c_B + (1/(3 c_B))(1/gamma + (m/(m+1))(1 + 1/d) gamma c_S) <= c_S for
+    asymptotic minimization). Note that keeping c_S independent rather than
+    pre-substituting c_S = 2 c_B avoids a spurious sub-optimal point at
+    c_B = (A/9)^{1/3} and proves c_S* = 2 c_B* as a consequence of optimality.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Independently audited for mathematical fidelity (SymPy cross-check against
+    Kim-Barbulescu 2016, Guillevic 2020, and Botrel ePrint 2026/2831, plus
+    statement-to-prose alignment) and verified locally under Lean 4.35.0 with
+    `lake build --wfail` (0 errors, 0 warnings), `#print axioms` on all ten
+    compared declarations (strictly `[propext, Classical.choice, Quot.sound]`),
+    forbidden-token and v0.4 schema cross-field checks, and `lake comparator
+    --config comparator.json --paranoid --inadvisably-no-sandbox` across all
+    six kernels (Lean paranoid, lean4lean, nanoda, con-leche, con-ron, Lean
+    default: `Your solution is okay!`; separate from any Palomar Registry
+    verification).
+
+alignment:
+  namespace: "StnfsTowerSeparation"
+  statements:
+    - source: "Theorem 1 (Mixed: Universal Q[X] Pairing-Family Identities across BN, BLS12, KSS18, KSS16, BLS24, and BLS48)"
+      lean: "StnfsTowerSeparation.pairing_family_identities"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 2 (Formalizes: Concrete Ethereum BN254 & BLS12-381 Parameter Certificates, Unconditional Primality of bn254_p/bn254_r/bls12381_r, Q(sqrt(-2)) Inertness, & Cyclotomic Orders)"
+      lean: "StnfsTowerSeparation.deployed_curves_valid"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 3 (Formalizes: Kim-Barbulescu / STNFS Special Polynomial Pair Common Factor over Z[X], (Z/pZ)[X], and Twisted Tower Rings R)"
+      lean: "StnfsTowerSeparation.special_pair_common_factor"
+      module: "Solution"
+      status: "proved"
+    - source: "Original Theorem 4 (Tower Resultant Bi-Homogeneity & Closed-Form Sylvester/Root-Product Norm-Product Upper Bounds for Untwisted and Twisted STNFS Towers)"
+      lean: "StnfsTowerSeparation.tower_resultant_norm_bound"
+      module: "Solution"
+      status: "proved"
+    - source: "Original Theorem 5 (Fixed-Subgroup-Order Monotone Separation in d = deg P_p and Exact E^24 BLS12 vs BN Separation Across All k = 12 Tower Splits)"
+      lean: "StnfsTowerSeparation.fixed_subgroup_monotone_separation"
+      module: "Solution"
+      status: "proved"
+    - source: "Original Theorem 6 (Exact STNFS vs General Conjugation exTNFS Crossover E < p^{1/(2*kappa*d)} and Concrete (6, 2) Crossover Floors for BN254 and BLS12-381)"
+      lean: "StnfsTowerSeparation.stnfs_vs_extnfs_crossover"
+      module: "Solution"
+      status: "proved"
+    - source: "Original Theorem 7 (Exact Real-Algebraic AM-GM Optimality Law Unifying GNFS, Conjugation exTNFS, STNFS, and SNFS Asymptotic Constants with Unique gamma*)"
+      lean: "StnfsTowerSeparation.amgm_asymptotic_constant_law"
+      module: "Solution"
+      status: "proved"
+    - source: "Original Theorem 8 (Universal CM Sum-of-Squares Splitting Obstructions for P_BN, 3*P_BLS12 at ell == 2 mod 3, and 980*P_KSS16 at ell == 3 mod 4)"
+      lean: "StnfsTowerSeparation.cm_splitting_obstruction"
+      module: "Solution"
+      status: "proved"
+    - source: "Original Theorem 9 (Exact BN Mod-12 Root-Count Trichotomy over F_ell, F_2 Irreducibility of 3*P_BLS12, and Exact 2/3-adic Valuation Gap on Coprime Pairs)"
+      lean: "StnfsTowerSeparation.bn_mod12_trichotomy_and_2adic_gap"
+      module: "Solution"
+      status: "proved"
+    - source: "Original Theorem 10 (Explicit-Hypothesis STNFS Security Separation: Independent-Grid Fixed-r Separation & Unique Balanced CEP Optimum c_S* = 2 c_B*)"
+      lean: "StnfsTowerSeparation.stnfs_security_separation_under_smoothness"
+      module: "Solution"
+      status: "proved"
