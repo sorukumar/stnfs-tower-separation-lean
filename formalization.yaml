@@ -13,9 +13,11 @@ project:
     fixed subgroup order r ≈ 2^256. Anchored to Kim and Barbulescu (CRYPTO
     2016 / ePrint 2015/1027), Barbulescu and Duquesne (J. Cryptology 2019 /
     ePrint 2017/334), Guillevic (PKC 2020 / ePrint 2019/885), and Botrel
-    (ePrint 2026/2831), the formalization comprises two formalizations of
-    prior results (Theorems 2 and 3), one mixed theorem (Theorem 1), and seven
-    original theorems (Theorems 4 through 10). Theorems 1 through 9 are 100%
+    (ePrint 2026/2831). Because this mixed submission formalizes and adapts
+    published results alongside tower-norm bounds, AM-GM optimality, CM/mod-12
+    obstructions, and explicit-hypothesis smoothness separations, the registry
+    origin is source-based (priority relative to prior literature is unknown
+    where literature comparison does not establish it). Theorems 1 through 9 are 100%
     unconditional; Theorem 10 isolates analytic smoothness strictly via
     explicit inline real-analytic hypotheses (with zero custom types in
     Challenge.lean).
@@ -88,33 +90,6 @@ project:
   license: "Apache-2.0"
 
 sources:
-  - title: "Parameterized Twisted-Tower STNFS Separation and Local Smoothness Obstructions for Pairing-Friendly Curves (original proofs and Lean 4 formalization)"
-    authors:
-      - "Saurabh Kumar"
-    type: "original-proof"
-    relationship: "other"
-    note: >-
-      Author ORCID: 0009-0004-7944-3492 (GitHub: sorukumar). First presentation
-      and machine-checked proof of the original results in this formalization:
-      (i) uniform composition-congruence reduction for all six pairing families
-      in Theorem 1; (ii) exact bi-homogeneity and explicit closed-form
-      Sylvester/root-product tower resultant norm bounds for both untwisted and
-      twisted STNFS towers in Theorem 4; (iii) fixed-subgroup-order monotone
-      separation in d = deg P_p with exact E^24 separation for k = 12 across
-      all tower splits in Theorem 5; (iv) exact STNFS vs General Conjugation
-      exTNFS crossover equivalence E < p^{1/(2*kappa*d)} and concrete (6, 2)
-      crossover bounds for BN254 and BLS12-381 in Theorem 6; (v) exact
-      real-algebraic completion-of-squares optimality law and unique gamma*
-      unifying GNFS, Conjugation exTNFS, STNFS, and SNFS constants in Theorem
-      7; (vi) universal CM sum-of-squares splitting obstructions for P_BN,
-      3*P_BLS12, and 980*P_KSS16 (via an explicit 4018 Bezout certificate) in
-      Theorem 8; (vii) exact BN mod-12 root-count trichotomy over F_ell
-      together with F_2 irreducibility of X^6 + X + 1 and exact 2/3-adic
-      valuation separation on coprime integer pairs in Theorem 9; and (viii)
-      independent-grid fixed-r separation under monotone smoothness cost plus
-      unique balanced optimum c_S* = 2 c_B* of the CEP asymptotic model in
-      Theorem 10.
-    author_endorsement: "participated"
   - title: "Extended Tower Number Field Sieve: A New Complexity for the Medium Prime Case"
     authors:
       - "Taechan Kim"
@@ -122,7 +97,7 @@ sources:
     id: "doi:10.1007/978-3-662-53018-4_20"
     type: "paper"
     location: "Advances in Cryptology – CRYPTO 2016, LNCS 9814, pp. 543–571 (IACR ePrint 2015/1027)"
-    relationship: "other"
+    relationship: "adapts"
     note: >-
       Introduced exTNFS and STNFS for medium-prime pairing-friendly extension
       fields. Theorem 3 formalizes the special polynomial pair common-factor
@@ -137,7 +112,7 @@ sources:
     id: "https://eprint.iacr.org/2026/2831"
     type: "paper"
     location: "IACR Cryptology ePrint Archive 2026/2831 (2026)"
-    relationship: "other"
+    relationship: "adapts"
     note: >-
       Refines concrete STNFS cost estimates for BN254 and BLS12-381 using
       non-coprime (6, 2) twisted towers and local smoothness analysis. Theorem
@@ -155,7 +130,7 @@ sources:
     id: "doi:10.1007/978-3-030-45388-6_19"
     type: "paper"
     location: "Public-Key Cryptography – PKC 2020, LNCS 12111, pp. 535–564 (IACR ePrint 2019/885)"
-    relationship: "other"
+    relationship: "formalizes"
     note: >-
       Systematizes pairing-friendly curve parameter selection (BN, BLS12,
       BLS24, KSS16, KSS18, BLS48) under STNFS at the 128-bit security level.
